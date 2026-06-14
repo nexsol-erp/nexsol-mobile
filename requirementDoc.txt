@@ -1,0 +1,448 @@
+# Mobile ERP Application Requirement Document
+
+## 1. Project Overview
+
+Develop a mobile application for the existing ERP system. The mobile app should allow authorized users to perform POS billing, scan barcodes using the mobile camera, print bills using Bluetooth printers, and view reports based on user permissions.
+
+The application should work with the existing ERP backend APIs and respect tenant, branch, user role, and permission rules.
+
+---
+
+## 2. Application Platforms
+
+The mobile application should support:
+
+* Android
+* iOS, if technically feasible
+* Tablet-friendly layout
+* Mobile-first responsive UI
+
+Preferred technology:
+
+* React Native or Flutter
+* Backend integration through REST APIs
+* Secure JWT-based authentication
+
+---
+
+## 3. User Login and Authentication
+
+### Requirements
+
+* User should log in using username/password.
+* Login API should return:
+
+  * JWT token
+  * User details
+  * Tenant ID
+  * Branch access
+  * Roles
+  * Permissions
+* JWT token should be securely stored on the mobile device.
+* User roles and permissions should be cached locally after login.
+* Cached roles should be used to control menu visibility and screen access.
+* App should refresh role/permission cache during login.
+* App should handle token expiry and redirect to login.
+
+---
+
+## 4. Role and Permission-Based Access
+
+The app should display features based on user permission.
+
+Example permissions:
+
+* POS billing
+* View sales report
+* View stock report
+* View purchase report
+* Print duplicate bill
+* Cancel bill
+* Apply discount
+* Change price
+* View branch-wise reports
+* Access admin reports
+
+### Requirements
+
+* Menus should be dynamically shown or hidden based on permission.
+* Unauthorized users should not access restricted APIs.
+* Backend should also validate all permissions.
+* Mobile app should not depend only on frontend permission checks.
+
+---
+
+## 5. POS Billing Module
+
+### Main Features
+
+The user should be able to create a sales bill from the mobile app.
+
+### POS Screen Requirements
+
+* Select branch if the user has access to multiple branches.
+* Search item by:
+
+  * Barcode scan
+  * Item name
+  * Item code
+* Add item to bill.
+* Edit quantity.
+* Edit rate only if permission is available.
+* Apply item discount only if permission is available.
+* Apply bill discount only if permission is available.
+* Remove item from bill.
+* Show tax calculation.
+* Show total amount.
+* Save bill.
+* Print bill after saving.
+
+### Bill Data
+
+The bill should include:
+
+* Voucher number
+* Voucher date
+* Branch
+* Customer name/mobile number, optional
+* Item list
+* Quantity
+* Rate
+* Discount
+* Tax
+* Net amount
+* Payment mode
+* Total amount
+
+### Payment Modes
+
+Support:
+
+* Cash
+* Card
+* UPI
+* Credit
+* Mixed payment 
+
+---
+
+## 6. Barcode Scanning Using Mobile Camera
+
+### Requirements
+
+* Mobile camera should scan product barcode.
+* Supported barcode types:
+
+  * EAN-13
+  * EAN-8
+  * Code 128
+  * Code 39
+  * QR Code, optional
+* After scanning barcode:
+
+  * App should fetch item details from local cache or backend API.
+  * If item exists, add it to bill.
+  * If item already exists in bill, increase quantity.
+  * If item does not exist, show clear error message.
+* Scanner should support continuous scan mode for faster billing.
+* User should be able to manually enter barcode if camera scan fails.
+
+---
+
+## 7. Bluetooth Printer Integration
+
+### Requirements
+
+* App should detect paired Bluetooth printers.
+* User should select default printer.
+* Selected printer should be saved locally.
+* App should print bill using Bluetooth thermal printer.
+* Support common 58mm and 80mm thermal printers.
+* Print format should be configurable based on business requirements.
+
+### Print Format
+
+Bill print should include:
+
+* Company name
+* Branch name
+* GST number, if available
+* Address
+* Bill number
+* Date/time
+* Cashier/user name
+* Item lines
+* Quantity, rate, amount
+* Tax summary
+* Discount
+* Grand total
+* Payment mode
+* Footer message
+
+### Printer Error Handling
+
+The app should handle:
+
+* Printer not connected
+* Bluetooth disabled
+* Printer out of range
+* Print failed
+* Permission denied
+* Paper empty, if supported by printer
+
+---
+
+## 8. Reports Module
+
+Reports should be shown based on user permissions.
+
+### Initial Reports
+
+* Daily sales report
+* Bill-wise sales report
+* Item-wise sales report
+* Branch-wise sales report
+* Stock report
+* Cash collection report
+* Tax summary report
+
+### Report Requirements
+
+* Reports should support date filter.
+* Reports should support branch filter if user has multiple branches.
+* Reports should support search and pagination.
+* Reports should show totals.
+* Reports should support export/share as PDF in future phase.
+* Only permitted reports should be visible.
+
+---
+
+## 9. Local Cache
+
+### Data to Cache
+
+The app should cache:
+
+* Logged-in user details
+* Tenant ID
+* Branch access
+* Roles
+* Permissions
+* Default branch
+* Default printer
+* Frequently used item master data, optional
+* Barcode-to-item mapping, optional
+
+### Requirements
+
+* Cache should be stored securely where required.
+* Token should be stored using secure storage.
+* Roles and permissions should be refreshed at every login.
+* App should provide a clear logout option that clears token and cached login data.
+
+---
+
+## 10. Offline Support
+
+### Phase 1
+
+* Internet is required for login and bill saving.
+* If internet is not available, show clear message.
+* Do not allow unsynced billing unless offline billing is explicitly implemented.
+
+### Future Phase
+
+* Offline billing with local storage.
+* Sync unsynced bills when internet is restored.
+* Prevent bill deletion before sync.
+* Maintain local audit log.
+
+---
+
+## 11. API Integration
+
+The mobile app should integrate with existing ERP backend APIs.
+
+### Required APIs
+
+* Login API
+* Get user profile API
+* Get roles and permissions API
+* Get branches allowed for user API
+* Item search API
+* Barcode item lookup API
+* Save sales bill API
+* Get bill by voucher number API
+* Sales reports APIs
+* Stock report APIs
+* Printer format/configuration API, optional
+
+### API Security
+
+* All APIs should be protected using JWT.
+* Tenant ID should be passed as required by backend design.
+* Backend should validate user permission before returning data or saving bill.
+
+---
+
+## 12. UI/UX Requirements
+
+### General
+
+* Simple mobile-friendly interface.
+* Large buttons suitable for fast billing.
+* Keyboard-free billing where possible.
+* Quick barcode scan button.
+* Clear cart/bill summary.
+* Fast item quantity update.
+* Dark/light theme optional.
+
+### Main Screens
+
+* Login screen
+* Dashboard
+* POS billing screen
+* Barcode scanner screen
+* Bill preview screen
+* Bluetooth printer settings screen
+* Reports menu
+* Report detail screens
+* Settings screen
+* Logout
+
+---
+
+## 13. Dashboard
+
+Dashboard should show menus based on permission.
+
+Example dashboard cards:
+
+* POS Billing
+* Sales Report
+* Stock Report
+* Cash Report
+* Printer Settings
+* Sync Status, future phase
+* Settings
+
+---
+
+## 14. Security Requirements
+
+* Store JWT securely.
+* Do not store password locally.
+* Clear sensitive data on logout.
+* Enforce role and permission checks in both frontend and backend.
+* Prevent unauthorized report access.
+* API communication should use HTTPS.
+* Add audit logging for billing actions.
+
+---
+
+## 15. Error Handling
+
+The app should show user-friendly errors for:
+
+* Invalid login
+* Token expired
+* No permission
+* Item not found
+* Barcode not found
+* Printer not connected
+* Bill save failed
+* Network unavailable
+* Server error
+
+---
+
+## 16. Acceptance Criteria
+
+The project will be accepted when:
+
+* User can log in successfully.
+* User roles and permissions are cached after login.
+* Dashboard shows only permitted menus.
+* User can scan barcode using mobile camera.
+* Scanned item is added to POS bill.
+* User can save POS bill.
+* Bill is printed using Bluetooth printer.
+* Reports are visible only based on permission.
+* Unauthorized users cannot access restricted screens.
+* Logout clears token and cached login data.
+
+---
+
+## 17. Development Phases
+
+### Phase 1: Core App Setup
+
+* Mobile app project setup
+* Login
+* JWT storage
+* Role and permission cache
+* Dashboard
+* Basic navigation
+
+### Phase 2: POS Billing
+
+* Item search
+* Barcode scan
+* Cart management
+* Bill calculation
+* Save bill API integration
+
+### Phase 3: Bluetooth Printing
+
+* Bluetooth printer discovery
+* Printer selection
+* Thermal bill format
+* Print bill after saving
+
+### Phase 4: Reports
+
+* Reports menu
+* Sales report
+* Stock report
+* Permission-based report access
+
+### Phase 5: Improvements
+
+* Offline billing
+* PDF sharing
+* Duplicate bill print
+* Customer history
+* Push notifications
+* Advanced analytics
+
+---
+
+## 18. Claude Development Instruction
+
+Build the mobile ERP application in phases. Do not generate the full application at once.
+
+For each phase:
+
+1. Create clean folder structure.
+2. Implement reusable services.
+3. Keep API calls separate from UI.
+4. Use secure storage for token.
+5. Use local storage for roles, permissions, and printer settings.
+6. Add proper error handling.
+7. Keep screens simple and mobile-friendly.
+8. Make the code production-ready.
+9. Provide setup and run instructions.
+10. Explain API assumptions clearly.
+
+Preferred app architecture:
+
+* `screens/`
+* `components/`
+* `services/`
+* `navigation/`
+* `store/`
+* `utils/`
+* `models/`
+* `config/`
+
+The app should be easy to extend later for offline billing, advanced reports, and AI-based ERP features.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1565C0"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <!-- Left ring clip: hide bottom overlap zone where right ring is in front -->
+    <clipPath id="lc">
+      <path fill-rule="evenodd" d="M0 0h1024v1024H0z M430 400h150v115H430z"/>
+    </clipPath>
+    <!-- Right ring clip: hide top overlap zone where left ring is in front -->
+    <clipPath id="rc">
+      <path fill-rule="evenodd" d="M0 0h1024v1024H0z M430 285h150v115H430z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="1024" height="1024" rx="200" fill="url(#bg)"/>
+
+  <!-- Subtle depth glow -->
+  <circle cx="512" cy="420" r="390" fill="white" fill-opacity="0.04"/>
+
+  <!-- Interlocked chain link rings -->
+  <!-- Right ring (in front at bottom half) -->
+  <ellipse cx="654" cy="400" rx="172" ry="106" fill="none" stroke="white" stroke-width="65" clip-path="url(#rc)"/>
+  <!-- Left ring (in front at top half) -->
+  <ellipse cx="370" cy="400" rx="172" ry="106" fill="none" stroke="white" stroke-width="65" clip-path="url(#lc)"/>
+
+  <!-- Rising bar chart — represents trade growth -->
+  <rect x="230" y="808" width="66" height="72"  rx="10" fill="white" fill-opacity="0.28"/>
+  <rect x="312" y="775" width="66" height="105" rx="10" fill="white" fill-opacity="0.38"/>
+  <rect x="394" y="742" width="66" height="138" rx="10" fill="white" fill-opacity="0.48"/>
+  <rect x="476" y="706" width="66" height="174" rx="10" fill="white" fill-opacity="0.58"/>
+  <rect x="558" y="668" width="66" height="212" rx="10" fill="white" fill-opacity="0.68"/>
+  <rect x="640" y="628" width="66" height="252" rx="10" fill="white" fill-opacity="0.80"/>
+  <rect x="722" y="585" width="66" height="295" rx="10" fill="white" fill-opacity="0.92"/>
+</svg>
