@@ -1,3 +1,8 @@
+# Keystore — never commit these
+*.jks
+*.keystore
+android/key.properties
+
 # Miscellaneous
 *.class
 *.log
