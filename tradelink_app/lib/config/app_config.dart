@@ -14,20 +14,20 @@ class AppConfig {
   final AppEnvironment environment;
 
   static const _development = AppConfig._(
-    apiBaseUrl: 'https://www.tradelink247.com',
-    aiServiceBaseUrl: 'https://www.tradelink247.com/ai-service',
+    apiBaseUrl: 'https://hotcakes.tradelink247.com',
+    aiServiceBaseUrl: 'https://hotcakes.tradelink247.com/ai-service',
     environment: AppEnvironment.development,
   );
 
   static const _staging = AppConfig._(
-    apiBaseUrl: 'https://www.tradelink247.com',
-    aiServiceBaseUrl: 'https://www.tradelink247.com/ai-service',
+    apiBaseUrl: 'https://hotcakes.tradelink247.com',
+    aiServiceBaseUrl: 'https://hotcakes.tradelink247.com/ai-service',
     environment: AppEnvironment.staging,
   );
 
   static const _production = AppConfig._(
-    apiBaseUrl: 'https://www.tradelink247.com',
-    aiServiceBaseUrl: 'https://www.tradelink247.com/ai-service',
+    apiBaseUrl: 'https://hotcakes.tradelink247.com',
+    aiServiceBaseUrl: 'https://hotcakes.tradelink247.com/ai-service',
     environment: AppEnvironment.production,
   );
 
