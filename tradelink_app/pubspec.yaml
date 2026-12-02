@@ -2,7 +2,7 @@ name: tradelink_app
 description: "TradeLink ERP Mobile Application — Nexsol ERP mobile client"
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.5.3
